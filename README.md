@@ -83,29 +83,16 @@ A lot of unglamorous engineering went into making this feel magical:
 
 ## 📸 In action
 
-> *(screenshots / demo GIF coming soon)*
+<p align="center">
+  <img src="assets/yesmate-ui.png" alt="YesMate UI screenshot" width="500" />
+</p>
 
-```
-┌──────────────────────────────────────────────────┐
-│ ● yesmate                                ⚙ – ×   │
-│ [Interview ▾] [ Start ] [ Ask ] [⇄] [sys-only ▾] │
-├──────────────────────────────────────────────────┤
-│ Transcript                                       │
-│ Hey Priyansh, tell me about a time you shipped a │
-│ real-time ML system under pressure.              │
-├──────────────────────────────────────────────────┤
-│ Suggestion                       streaming...    │
-│ Yeah, so Chitr is probably the best example. I   │
-│ built it as a real-time CCTV loss-prevention     │
-│ platform — VideoMAE plus SlowFast R101, running  │
-│ per-person through YOLOv8. The interesting bit   │
-│ is the two-stage inference: instant pose-based   │
-│ scoring under half a second, then asynchronously │
-│ upgraded to the full VideoMAE score. We hit      │
-│ 0.941 ROC-AUC at a 2.7% false-alarm rate on      │
-│ real footage...                                  │
-└──────────────────────────────────────────────────┘
-```
+The app shows:
+- **Real-time transcript** of the interviewer's question
+- **AI-generated suggestions** streaming instantly as you listen
+- **Interview mode selector** (adjustable for different interview types)
+- **Smart audio controls** (mic-only, system-only, or both)
+- **Privacy mode** that hides the window from screen-share recordings
 
 ---
 
