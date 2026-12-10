@@ -1,144 +1,73 @@
-<h1 align="center">yesmate 🫡</h1>
+<h1 align="center">yesmate</h1>
 
 <p align="center">
-  <b>I built the thing interviewers are afraid of.</b><br/>
-  <i>A real-time AI co-pilot that whispers the perfect answer into your screen — while staying invisible to theirs.</i>
+  <b>Answers on your screen while the other person is still talking.</b><br/>
+  <i>A macOS app for live calls that stays out of the screen share.</i>
 </p>
 
 <p align="center">
   <img alt="platform" src="https://img.shields.io/badge/macOS-13%2B-black?logo=apple" />
-  <img alt="stack" src="https://img.shields.io/badge/Electron-33-47848F?logo=electron&logoColor=white" />
-  <img alt="ai" src="https://img.shields.io/badge/LLM-Groq%20%E2%9A%A1-orange" />
-  <img alt="whisper" src="https://img.shields.io/badge/Transcription-Whisper--v3--turbo-6f42c1" />
-  <img alt="status" src="https://img.shields.io/badge/status-works%20on%20my%20machine%20%F0%9F%94%A5-brightgreen" />
-  <img alt="price" src="https://img.shields.io/badge/cost-%240.00-success" />
+  <img alt="app" src="https://img.shields.io/badge/Electron-33-47848F?logo=electron&logoColor=white" />
+  <img alt="backend" src="https://img.shields.io/badge/Backend-Cloudflare%20Workers-f6821f?logo=cloudflare&logoColor=white" />
+  <img alt="status" src="https://img.shields.io/badge/status-beta-e8b46a" />
+</p>
+
+<p align="center">
+  <img src="assets/yesmate-ui.png" alt="The yesmate window during a call: the interviewer's question in the Transcript pane and a suggested answer below it." width="420" />
 </p>
 
 ---
 
-## 🎬 The 10-second pitch
+## What it does
 
-You're in a live interview.
-The recruiter asks: *"Walk me through a time you shipped a production ML system under pressure."*
+yesmate listens to the other side of a Zoom, Teams or Meet call, writes down what they say as they say it, and suggests a short first-person reply you can put in your own words.
 
-Before your brain finishes parsing the question, **yesmate** has already:
+1. **Tell it about the call.** Interview, sales, support, meeting, negotiation or general. Add the company, your role, who you're talking to and your background.
+2. **Press Start.** It takes the audio your Mac plays and turns it into text while they speak.
+3. **Read the suggestion.** When they finish talking, an answer appears. Press Ask for one at any moment.
 
-1. Heard it through your laptop speakers.
-2. Transcribed it locally.
-3. Streamed a ready-to-say, first-person answer — using **your actual resume** — onto your screen.
-4. Made sure the interviewer's screen-share recording shows **a blank desktop where the app should be**.
-
-You read it. You sound calm, prepared, *you*. You get the offer.
-
-> ParakeetAI charges **\$40/month** for this. I built it in a weekend and it costs **\$0**.
-
----
-
-## 🧠 What makes it different
-
-Most "AI assistant" apps are ChatGPT with extra steps. This one is engineered for the specific physics of a live call:
-
-- ⚡ **Sub-second time-to-first-token.** Streams answers as they're generated. You're reading word 3 while the model is still thinking word 15.
-- 🎭 **Roleplays as you, not as an assistant.** No "Great question! Introducing oneself typically involves…" nonsense. It speaks in first person. Contractions. Natural cadence.
-- 🧬 **Resume-aware with a persuasion dial.** Off / Normal / Strong. On Strong it'll embellish *within the halo of your real experience*. It will never invent a fake employer.
-- 🥷 **Screen-share invisible.** The window literally does not exist to Zoom, Teams, Meet, QuickTime, or macOS screenshots. Verified.
-- 🎧 **No virtual audio drivers.** No BlackHole, no Aggregate Devices, no speaker hijacking. Hooks straight into **ScreenCaptureKit**.
-- 🧾 **Survives a 2-hour interview on a free API plan.** I compressed the prompts until it fits.
-
----
-
-## ✨ The feature set
+## Features
 
 | | |
 |---|---|
-| 🎤 **Native system audio** | ScreenCaptureKit loopback — no kernel extensions, no drivers |
-| 🗣️ **Real-time transcription** | Groq Whisper-v3-turbo or local whisper.cpp |
-| 🤖 **Streaming LLM replies** | Groq llama-3.1-8b → 70B fallback on rate-limit |
-| 🧠 **Resume + company context** | Injected every call, capped for token efficiency |
-| 🎚️ **Persuasion modes** | Strict facts / confident / strong (opt-in) with hard ethical floors |
-| 🫥 **Private mode** | Invisible to screen-share and screenshots |
-| ⏱️ **Smart auto-fire** | Waits for end-of-utterance, refuses to fire on noise |
-| 📌 **Sticky answers** | Last good reply stays on screen until the next real one arrives |
-| 🔁 **Source modes** | Auto / Direct / Mic-only / Sys-only with one-click speaker swap |
-| 🧹 **Hallucination filter** | Drops Whisper's junk (`"..."`, `"[Music]"`, `"thanks for watching"`) |
-| 🏠 **100% local mode** | Ollama + whisper.cpp = zero cloud, zero telemetry |
-| 📦 **Real macOS app** | Packaged .dmg, installs to /Applications, launches from Spotlight |
+| **Live transcription** | Words show up about a third of a second after they're spoken, and the app knows when the speaker has finished their turn |
+| **Six call types** | Each has its own rules: interviews answer the question asked, negotiations hold your floor, support stays inside policy |
+| **Three persuasion modes** | Honest, Normal and Strong, with hard limits: no fake employers, degrees or facts about the other side |
+| **Private mode** | Turns on at Start. The window is left out of screen sharing and macOS screenshots |
+| **No audio drivers** | Reads call audio through ScreenCaptureKit, so headphones and AirPods work |
+| **Optional mic** | Off by default. Turn it on and later answers build on what you actually said |
+| **Waits for you** | A new answer holds until you've had time to say the current one |
+| **Nothing stored on the server** | Audio is transcribed and discarded. The last 5 calls stay on your own Mac |
+
+## How it's built
+
+```
+yesmate (Electron, macOS)  ──HTTPS / WebSocket──►  Cloudflare Worker
+  ScreenCaptureKit audio                             auth · plan limits
+  live transcript + answers                          live transcription
+                                                     answer streaming
+                                                     D1 · Paddle billing
+```
+
+All provider keys live on the server, so the app never holds an API key.
+
+## Get it
+
+- **Download:** [latest release](https://github.com/priyansh1221/yesmate-ai-interview-helper/releases/latest), one universal `.dmg` for Apple silicon and Intel
+- **Free:** 10 minutes of call audio a day. **Pro:** $30 a month for 3 hours a day
+
+The app isn't signed with an Apple developer certificate yet, so the first launch needs **Open Anyway** in System Settings > Privacy & Security.
+
+## Source code
+
+This repo is a showcase and the place for releases. The source is private.
+
+Want a demo, to beta-test, or to work together? → **[LinkedIn](https://linkedin.com/in/priyansh-1221)** or **1.priyannsh@gmail.com**
+
+## Use it fairly
+
+yesmate is not for proctored exams, certification tests or anywhere outside help is against the rules. Check the recording and consent laws where you and the other person are.
 
 ---
 
-## 🏗️ Under the hood
-
-A lot of unglamorous engineering went into making this feel magical:
-
-- An **AudioWorklet** chopping PCM into 4-second chunks with RMS energy metering.
-- A **cross-channel energy arbiter** to stop the user's voice from getting labeled as the interviewer's.
-- A **question detector** (regex + utterance length + punctuation + "new them since last fire" gate) so background noise never wipes a good answer.
-- A **model fallback chain** that silently upgrades to the bigger model when the small one rate-limits.
-- A **prompt-compression pass** that cut per-call tokens ~60% without hurting answer quality.
-- A **setContentProtection** trick that makes the Electron window a ghost to the compositor.
-
-*Full build log and architecture notes are in my private docs — ping me if you want a walkthrough.*
-
----
-
-## 📸 In action
-
-<p align="center">
-  <img src="assets/yesmate-ui.png" alt="YesMate UI screenshot" width="500" />
-</p>
-
-The app shows:
-- **Real-time transcript** of the interviewer's question
-- **AI-generated suggestions** streaming instantly as you listen
-- **Interview mode selector** (adjustable for different interview types)
-- **Smart audio controls** (mic-only, system-only, or both)
-- **Privacy mode** that hides the window from screen-share recordings
-
----
-
-## 🎯 Who I built this for
-
-- **Engineers** who know the material but freeze under pressure.
-- **Non-native English speakers** who want a natural phrasing safety net.
-- **Remote candidates** grinding 5 loops a week and running out of mental cache.
-- **SDRs, support agents, PMs** who live on back-to-back calls and need a second brain.
-
-Not a cheat code. A prompter.
-
----
-
-## 🔒 Not open source (yet)
-
-This repo is a **showcase**, not a distribution. The source isn't published — I'm keeping it private while I decide whether to ship it as a product or open it up.
-
-If you want to:
-
-- 🤝 **Collaborate** on a real productized version
-- 💼 **Hire me** to build something like this for your team
-- 👀 **See a live demo**
-- 🧪 **Beta-test** the next version
-
-→ **DM me on [LinkedIn](https://linkedin.com/in/priyansh-1221)** or email **1.priyannsh@gmail.com**.
-
----
-
-## 🧰 Stack
-
-`Electron` · `Node.js` · `Web Audio API` · `AudioWorklet` · `macOS ScreenCaptureKit` · `Groq` · `OpenAI SDK` · `Whisper-v3-turbo` · `whisper.cpp` · `Ollama` · `electron-builder` · `electron-store`
-
----
-
-## 👤 Built by
-
-**Priyansh Patel** — AI engineer, MSc AI (Distinction, London Met).
-Currently shipping agentic AI at Labelbox, prompt-engineering frameworks at Outlier, and Chitr (real-time CCTV loss-prevention at 93% accuracy).
-
-- 🌐 [linkedin.com/in/priyansh-1221](https://linkedin.com/in/priyansh-1221)
-- ✉️ 1.priyannsh@gmail.com
-- 🛠️ Based in Surat, India — building remote with teams worldwide.
-
----
-
-<p align="center">
-  <sub>If this made you smile — or slightly worried about your next interview — a ⭐ is appreciated.</sub>
-</p>
+<p align="center"><sub>Built by Priyansh Patel. Proprietary, all rights reserved.</sub></p>
