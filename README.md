@@ -53,7 +53,7 @@ All provider keys live on the server, so the app never holds an API key.
 
 ## Get it
 
-- **Download:** [latest release](https://github.com/priyansh1221/yesmate-ai-interview-helper/releases/latest), one universal `.dmg` for Apple silicon and Intel
+- **Download:** [latest release](https://github.com/priyansh1221/yesmate/releases/latest), one universal `.dmg` for Apple silicon and Intel
 - **Free:** 10 minutes of call audio a day. **Pro:** $30 a month for 3 hours a day
 
 The app isn't signed with an Apple developer certificate yet, so the first launch needs **Open Anyway** in System Settings > Privacy & Security.
