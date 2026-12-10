@@ -5,8 +5,8 @@
 <h1 align="center">yesmate</h1>
 
 <p align="center">
-  <b>Explain your own work clearly, even under pressure.</b><br/>
-  <i>A macOS app that helps you communicate clearly on live calls and explain your own work in your own words.</i>
+  <b>The right words. Right when you need them.</b><br/>
+  <i>Interviews, negotiations, client calls — yesmate helps you find the right response without breaking your flow.</i>
 </p>
 
 <p align="center">
