@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/icon.png" alt="yesmate logo" width="96" />
+</p>
+
 <h1 align="center">yesmate</h1>
 
 <p align="center">
@@ -13,8 +17,9 @@
 </p>
 
 <p align="center">
-  <img src="assets/yesmate-ui.png" alt="The yesmate window during a call: the interviewer's question in the Transcript pane and a suggested answer below it." width="420" />
+  <img src="assets/yesmate-demo.gif" alt="yesmate on a Mac desktop next to a video call: the other person's question appears in the transcript as they speak, then a suggested answer streams in below it." width="820" />
 </p>
+<p align="center"><sub>Example call. The question and answer are illustrative.</sub></p>
 
 ---
 
@@ -37,7 +42,17 @@ yesmate listens to the other side of a Zoom, Teams or Meet call, writes down wha
 | **No audio drivers** | Reads call audio through ScreenCaptureKit, so headphones and AirPods work |
 | **Optional mic** | Off by default. Turn it on and later answers build on what you actually said |
 | **Waits for you** | A new answer holds until you've had time to say the current one |
+| **Up to 2 Macs** | One account works on two Macs; signing out frees a slot |
 | **Nothing stored on the server** | Audio is transcribed and discarded. The last 5 calls stay on your own Mac |
+
+## Screenshots
+
+<p align="center">
+  <img src="assets/yesmate-ui.png" alt="The yesmate window beside a video call, showing the question and a suggested answer." width="820" />
+</p>
+<p align="center">
+  <img src="assets/yesmate-settings.png" alt="yesmate Settings: details about the call, used to write answers as you." width="820" />
+</p>
 
 ## How it's built
 

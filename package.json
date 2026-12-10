@@ -1,6 +1,6 @@
 {
   "name": "yesmate",
-  "version": "0.1.0",
+  "version": "0.3.1",
   "description": "Private AI call assistant for macOS. Invisible in screen share.",
   "main": "main.js",
   "scripts": {
