@@ -1,8 +1,8 @@
 <h1 align="center">yesmate</h1>
 
 <p align="center">
-  <b>Answers on your screen while the other person is still talking.</b><br/>
-  <i>A macOS app for live calls that stays out of the screen share.</i>
+  <b>Explain your own work clearly, even under pressure.</b><br/>
+  <i>A macOS app that helps you communicate clearly on live calls and explain your own work in your own words.</i>
 </p>
 
 <p align="center">
